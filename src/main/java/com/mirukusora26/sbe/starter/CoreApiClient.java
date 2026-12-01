@@ -56,7 +56,7 @@ final class CoreApiClient {
         return http;
     }
 
-    /** 제공자 응답을 기다리는 SOJ AI 답변 요청에만 긴 응답 제한을 적용한다. */
+    /** 외부 제공자의 응답을 기다리는 AI 생성 요청에 긴 응답 제한을 적용한다. */
     RestClient chatTurns() {
         return chatTurns;
     }

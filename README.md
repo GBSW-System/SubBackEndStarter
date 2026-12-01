@@ -79,4 +79,4 @@ class ServiceConfig {
 
 로컬 코어가 HTTP로 실행 중이면 `SBE_API_URL=http://127.0.0.1:8080`과 `SBE_ALLOW_LOOPBACK_HTTP=true`를 함께 설정합니다. 포트 보고를 사용하려면 서비스 계정에 `ports.report` 권한을 부여합니다.
 
-사용자 권한이 필요한 핸들러에서는 `CoreDelegationClient`를 주입받아 `requireUser(authorization, "meals.manage")`처럼 요청의 `Authorization` 헤더와 해당 API의 scope를 전달합니다. 검증에 성공하면 코어에서 확인한 사용자 ID를 `long`으로 반환합니다.
+사용자 권한이 필요한 핸들러에서는 `CoreDelegationClient`를 주입받아 `requireUser(authorization, "sample.manage")`처럼 요청의 `Authorization` 헤더와 해당 API의 scope를 전달합니다. 검증에 성공하면 코어에서 확인한 사용자 ID를 `long`으로 반환합니다.

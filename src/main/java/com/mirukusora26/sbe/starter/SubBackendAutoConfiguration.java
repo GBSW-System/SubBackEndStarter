@@ -159,9 +159,9 @@ public final class SubBackendAutoConfiguration {
         return new CoreDelegationClient(core, settings.serviceId());
     }
 
-    /** SOJ에서 사용자 위임 범위 안의 문제 채팅을 코어에 요청할 클라이언트를 만든다. */
+    /** 사용자 위임 범위 안에서 공용 AI API를 호출할 클라이언트를 만든다. */
     @Bean
-    CoreSojChatClient subBackendSojChat(Optional<CoreApiClient> core) {
-        return new CoreSojChatClient(core);
+    CoreAiClient subBackendAi(Optional<CoreApiClient> core) {
+        return new CoreAiClient(core);
     }
 }
