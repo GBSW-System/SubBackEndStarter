@@ -22,9 +22,22 @@ Windows에서는 `gradlew.bat clean build`를 실행합니다. 스타터의 테�
 includeBuild("../SubBackEndStarter")
 ```
 
-Spring Boot 4.2.0을 사용하는 앱의 `build.gradle.kts`에 의존성을 추가합니다.
+서브 백엔드 앱은 **JDK 25**, **Spring Boot 4.2.0**, `spring-boot-starter-webmvc`, `sbe-spring-boot-starter`가 필요합니다. 아래 설정을 앱의 `build.gradle.kts`에 적용합니다.
 
 ```kotlin
+plugins {
+    java
+    id("org.springframework.boot") version "4.2.0"
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+}
+
+repositories {
+    mavenCentral()
+}
+
 dependencies {
     implementation(platform("org.springframework.boot:spring-boot-dependencies:4.2.0"))
     implementation("org.springframework.boot:spring-boot-starter-webmvc")
@@ -32,7 +45,7 @@ dependencies {
 }
 ```
 
-앱이 이미 Spring Boot의 의존성 관리를 적용하고 있으면 `platform(...)` 줄은 생략할 수 있습니다.
+`platform(...)`은 Spring Boot BOM으로 의존성 버전을 맞춥니다. 앱에 `io.spring.dependency-management` 등으로 같은 BOM을 이미 적용했다면 이 줄을 생략합니다. `spring-boot-starter-restclient`와 `spring-boot-web-server`는 공용 스타터가 가져오므로 앱에서 따로 선언할 필요가 없습니다.
 
 `@SpringBootApplication`이 스캔하는 패키지에 아래 설정을 추가합니다. `example`은 SBE 코어에 등록한 서비스 코드로 바꿉니다.
 
