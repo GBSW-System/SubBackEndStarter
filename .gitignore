@@ -1,0 +1,9 @@
+.gradle/
+.idea/
+*.iml
+/build/
+/out/
+.DS_Store
+.env
+.env.*
+!.env.example
